@@ -24,7 +24,7 @@ Lightweight macOS system monitor that logs CPU/RAM/swap snapshots and top proces
 Install dependency:
 
 ```bash
-pip3 install psutil
+python3 -m pip install psutil
 ```
 
 ## Setup
@@ -71,10 +71,10 @@ Example entries (replace `/ABSOLUTE/PATH/TO/vitals-monitor`):
 
 ```cron
 # Collect samples at 9:30, 12:30, 15:30, 17:30 on weekdays
-30 9,12,15,17 * * 1-5 /usr/bin/python3 /ABSOLUTE/PATH/TO/vitals-monitor/monitor.py >> /tmp/vitals-cron.log 2>&1
+30 9,12,15,17 * * 1-5 /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 /Users/kevinlan/Projects/vitals-monitor/monitor.py >> /tmp/vitals-cron.log 2>&1
 
 # Generate summary every Friday at 17:30
-30 17 * * 5 /usr/bin/python3 /ABSOLUTE/PATH/TO/vitals-monitor/weekly_summary.py >> /tmp/vitals-cron.log 2>&1
+30 17 * * 5 /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 /Users/kevinlan/Projects/vitals-monitor/weekly_summary.py >> /tmp/vitals-cron.log 2>&1
 ```
 
 ## CSV Schema (High Level)
@@ -89,6 +89,6 @@ Each row includes:
 
 ## Notes & Troubleshooting
 
-- If you see `ERROR: psutil not installed`, run `pip3 install psutil`.
+- If you see `ERROR: psutil not installed`, run the install command with the exact Python executable shown in the error.
 - On some macOS setups, process-level stats may be restricted by permissions. In that case, system-level values still log, while process ranking sections can be empty.
 - Swap stats can be unavailable on some environments; the script falls back to `0.0` values instead of crashing.

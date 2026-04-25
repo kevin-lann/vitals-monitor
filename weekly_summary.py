@@ -7,7 +7,7 @@ the most expensive processes by avg CPU%, avg RAM, and total CPU time.
 Writes the report to weekly_summary.txt.
 
 Cron entry — runs Friday at 5:30 PM (add to `crontab -e`):
-  30 17 * * 5 /usr/bin/python3 /Users/kevinlan/vitals-monitor/weekly_summary.py >> /tmp/vitals-cron.log 2>&1
+  30 17 * * 5 /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 /Users/kevinlan/Projects/vitals-monitor/weekly_summary.py >> /tmp/vitals-cron.log 2>&1
 """
 
 import csv

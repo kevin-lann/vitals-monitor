@@ -5,7 +5,7 @@ Mac Vitals Monitor
 Collects CPU%, RAM, and cumulative CPU time per process. Appends to vitals.csv and vitals.log.txt.
 
 Cron entry (run `crontab -e`):
-  30 9,12,15,17 * * 1-5 /usr/bin/python3 /Users/kevinlan/vitals-monitor/monitor.py >> /tmp/vitals-cron.log 2>&1
+  30 9,12,15,17 * * 1-5 /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 /Users/kevinlan/Projects/vitals-monitor/monitor.py >> /tmp/vitals-cron.log 2>&1
 """
 
 import csv
@@ -17,7 +17,7 @@ from datetime import datetime
 try:
     import psutil
 except ImportError:
-    print("ERROR: psutil not installed. Run: pip3 install psutil")
+    print(f"ERROR: psutil not installed for {sys.executable}. Run: {sys.executable} -m pip install psutil")
     sys.exit(1)
 
 
